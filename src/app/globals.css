@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-wall: #12403a;
+  --color-deep: #0a2622; /* the floor, and ink on cream */
+  --color-cream: #fff1dc;
+  --color-soft: #b9d3c9; /* quieter text on the wall */
+  --color-ink-soft: #44605a; /* quieter text on cream */
+  --color-copper: #e8894a; /* a pipe that holds */
+  --color-tarnish: #3d6b61; /* a pipe not tested yet */
+  --color-water: #7be0f2; /* only ever means money getting away */
+  --font-sans: var(--font-figtree), sans-serif;
+  --font-shout: var(--font-bagel), sans-serif;
+}
+
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); accent-color: #12403a; scroll-padding-bottom: 7rem; }
+html { background: var(--color-wall); color: var(--color-cream); }
+body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; line-height: 1.5; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--color-water); color: var(--color-deep); }
+:focus-visible { outline: 3px solid var(--color-water); outline-offset: 2px; }
+.on-cream :focus-visible { outline-color: var(--color-wall); }
+a { text-underline-offset: 3px; }
+button, summary, select { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.6; }
+
+.shout { font-family: var(--font-shout); font-weight: 400; line-height: 0.98; letter-spacing: -0.01em; }
+.wrap { width: min(100% - 2rem, 84rem); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 0.6rem; font-weight: 600; background: rgb(18 64 58 / 0.12); transition: background-color 0.15s, transform 0.1s; }
+.btn:hover:not(:disabled) { background: rgb(18 64 58 / 0.2); }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn-main { background: var(--color-copper); color: var(--color-deep); }
+.btn-main:hover:not(:disabled) { background: #f59f63; }
+.btn-dark { background: var(--color-wall); color: var(--color-cream); }
+.btn-dark:hover:not(:disabled) { background: #1c574f; }
+.btn-wall { background: rgb(255 241 220 / 0.14); }
+.btn-wall:hover:not(:disabled) { background: rgb(255 241 220 / 0.24); }
+.field { min-height: 2.75rem; border-radius: 0.6rem; border: 1.5px solid var(--color-ink-soft); background: #fff; color: var(--color-deep); padding: 0.4rem 0.7rem; }
+
+/* ---------- One job is one run of pipe ---------- */
+.job { display: block; width: 100%; text-align: left; padding: 0.3rem 0.4rem 0.45rem; border-radius: 0.5rem; transition: background-color 0.15s; }
+.job:hover { background: rgb(255 241 220 / 0.09); }
+.job-name { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; line-height: 1.35; white-space: nowrap; }
+.job-name > :first-child { overflow: hidden; text-overflow: ellipsis; }
+.pipe { position: relative; display: block; height: 14px; margin-top: 2px; }
+.run, .end { position: absolute; top: 2px; height: 10px; background: var(--color-tarnish); box-shadow: inset 0 2.5px 0 rgb(255 255 255 / 0.22), inset 0 -2.5px 0 rgb(0 0 0 / 0.16); overflow: hidden; }
+.run { left: 0; right: 0; }
+.run::after, .end::after { content: ''; position: absolute; inset: 0; background: var(--color-copper); box-shadow: inherit; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease); }
+.end { display: none; }
+.collar { position: absolute; top: 0; width: 7px; height: 14px; border-radius: 2px; background: var(--color-tarnish); box-shadow: inset 0 2.5px 0 rgb(255 255 255 / 0.3), inset 0 -2.5px 0 rgb(0 0 0 / 0.2); transition: background-color 0.3s; }
+.tested .run::after, .tested .end::after { transform: none; }
+.tested .collar { background: #c96c30; }
+.early .run::after { transform: scaleX(0.6); }
+.early .collar:nth-of-type(n + 5) { background: var(--color-tarnish); }
+/* A leak: the last length of pipe has dropped, and water runs from the gap. */
+.leak .run { right: 26%; }
+.leak .end { display: block; left: 80%; right: 0; transform-origin: 100% 50%; rotate: -14deg; }
+.leak .collar-out { display: none; }
+.drop { position: absolute; left: 75.5%; top: 9px; width: 7px; height: 9px; border-radius: 50% 50% 50% 50% / 65% 65% 38% 38%; background: var(--color-water); animation: drip 1.5s cubic-bezier(0.55, 0, 0.9, 0.5) infinite; }
+.drop + .drop { animation-delay: 0.75s; }
+@keyframes drip { 0% { transform: scale(0.3); opacity: 1; } 25% { transform: none; } 80% { opacity: 1; } 100% { transform: translateY(20px); opacity: 0; } }
+.tag { position: absolute; left: 50%; top: -3px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; display: grid; place-items: center; background: var(--color-cream); color: var(--color-deep); font-size: 13px; font-weight: 800; line-height: 1; }
+.fixed-pipe .run::after { background: #ffd0a3; }
+
+.flying { position: fixed; z-index: 30; left: 0; top: 0; padding: 0.15rem 0.6rem; border-radius: 99px; background: var(--color-water); color: var(--color-deep); font-weight: 700; pointer-events: none; }
+.water { transition: transform 0.6s var(--ease); }
+.switch { position: relative; flex: none; width: 3.25rem; height: 1.75rem; border-radius: 99px; background: #7d938d; transition: background-color 0.2s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: #fff; transition: transform 0.2s var(--ease); }
+[aria-checked='true'] > .switch { background: var(--color-wall); }
+[aria-checked='true'] > .switch::after { transform: translateX(1.5rem); }
+.floor .switch { background: #5b726c; }
+.floor [aria-checked='true'] > .switch { background: var(--color-copper); }
+
+dialog { margin: auto; width: min(100% - 1.5rem, 46rem); max-height: min(100dvh - 1.5rem, 52rem); border-radius: 1rem; background: var(--color-cream); color: var(--color-deep); overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(4 18 16 / 0.7); }
+dialog[open] { animation: rise 0.3s var(--ease); }
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .drop + .drop { top: 20px; }
+}

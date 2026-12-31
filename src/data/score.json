@@ -1,0 +1,77 @@
+{
+  "measured": "2026-12-31",
+  "week": {
+    "jobs": 40,
+    "planted": 12,
+    "found": 11,
+    "missed": 1,
+    "wrong": 0
+  },
+  "generated": {
+    "weeks": 50,
+    "jobs": 2000,
+    "planted": 800,
+    "found": 700,
+    "missed": 100,
+    "wrong": 98,
+    "repeats": 15,
+    "types": {
+      "part_left_off": {
+        "planted": 150,
+        "found": 150
+      },
+      "too_few_billed": {
+        "planted": 50,
+        "found": 50
+      },
+      "hours_left_off": {
+        "planted": 100,
+        "found": 100
+      },
+      "never_invoiced": {
+        "planted": 50,
+        "found": 50
+      },
+      "draft_never_sent": {
+        "planted": 50,
+        "found": 50
+      },
+      "supplier_billed_twice": {
+        "planted": 50,
+        "found": 50
+      },
+      "supplier_billed_twice_retyped": {
+        "planted": 50,
+        "found": 50
+      },
+      "price_jumped": {
+        "planted": 50,
+        "found": 50
+      },
+      "supplier_forgot_job_number": {
+        "planted": 50,
+        "found": 50
+      },
+      "supplier_wrote_wrong_job": {
+        "planted": 50,
+        "found": 50
+      },
+      "customer_charged_twice": {
+        "planted": 50,
+        "found": 50
+      },
+      "van_part_never_noted": {
+        "planted": 50,
+        "found": 0
+      },
+      "hours_never_noted": {
+        "planted": 50,
+        "found": 0
+      }
+    },
+    "wrongBecause": {
+      "owner_gave_a_discount": 50,
+      "spare_put_on_van": 48
+    }
+  }
+}

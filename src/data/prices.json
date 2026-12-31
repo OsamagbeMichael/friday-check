@@ -1,0 +1,18 @@
+{
+  "LAB": { "name": "Labour, per hour", "price": 12000 },
+  "TUNE": { "name": "Tune-up package", "price": 16900, "includes": { "LAB": 1, "FILT": 1 } },
+  "PUMP": { "name": "Circulator pump", "price": 41200, "cost": 24800 },
+  "THERM": { "name": "Thermostat", "price": 18900, "cost": 9900 },
+  "IGN": { "name": "Furnace ignitor", "price": 14800, "cost": 6400 },
+  "FILT": { "name": "Furnace filter", "price": 2800, "cost": 1100 },
+  "ZVALVE": { "name": "Zone valve", "price": 17400, "cost": 9200 },
+  "RVALVE": { "name": "Radiator valve", "price": 4600, "cost": 2100 },
+  "CAP": { "name": "Run capacitor", "price": 8900, "cost": 3200 },
+  "FLAME": { "name": "Flame sensor", "price": 7600, "cost": 2800 },
+  "TANK": { "name": "Expansion tank", "price": 13800, "cost": 7100 },
+  "PRV": { "name": "Pressure relief valve", "price": 6400, "cost": 2700 },
+  "ELEM": { "name": "Water heater element", "price": 9800, "cost": 4100 },
+  "ANODE": { "name": "Anode rod", "price": 11200, "cost": 5200 },
+  "BOARD": { "name": "Control board", "price": 48600, "cost": 30500 },
+  "TRAP": { "name": "Condensate trap", "price": 5400, "cost": 2200 }
+}

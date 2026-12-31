@@ -1,0 +1,17 @@
+.env
+.DS_Store
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+tools/tmp/
+tools/weeks.json
+__pycache__/
+# Private notes: prices, plans and lessons stay on this Mac.
+PRODUCT.md
+SHOWCASE.md
+LESSON.md
+DEPLOY.md
+HOW-IT-FITS.md
+video/
