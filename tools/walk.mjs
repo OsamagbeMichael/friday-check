@@ -50,10 +50,13 @@ async function walk(name, width, height) {
   ok(/Sent 2 times\. .*has 1 new bill/.test(await page.locator('main').innerText()), 'answer lost: sent twice, one bill made')
 
   // Approve everything else.
-  for (let i = 0; i < 6; i++) {
-    const b = page.locator('#found').getByRole('button', { name: /Write the bill|Get it ready/ }).first()
-    if (!(await b.count())) break
-    await b.click(); await page.waitForTimeout(350)
+  const waiting = page.locator('#found').getByRole('button', { name: /Write the bill|Get it ready/ })
+  for (let left = await waiting.count(); left > 0; left = await waiting.count()) {
+    const t = Date.now()
+    await waiting.first().click()
+    // Wait for this bill to be saved before the next click: a hosted site answers slower than this Mac.
+    await page.waitForFunction((n) => [...document.querySelectorAll('#found button')].filter((b) => /Write the bill|Get it ready/.test(b.textContent)).length < n, left, { timeout: 20000 })
+    console.log(`ok   ${name}: bill saved in ${Date.now() - t} ms`)
   }
   await says('No leaks left', 'every bill written, no leaks left'); await shot('5-fixed')
   await page.locator('#found').getByLabel('Which job was this bill for?').selectOption('1032')
